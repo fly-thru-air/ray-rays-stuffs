@@ -5,11 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hi</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
 </head>
-<body>
+<body data-page="home">
   <header class="topbar">
     <a class="logo" href="index.html" aria-label="Hi — back to home">Hi</a>
-    <a class="pill-btn" href="signin.html">Sign in</a>
+    <nav class="nav" aria-label="Main">
+      <a class="pill-btn" href="doc.html" data-auth="in" hidden>Doc</a>
+      <a class="pill-btn" href="game2.html" data-auth="in" hidden>Game 2</a>
+      <a class="pill-btn" href="getaway-shootout.html">Getaway Shootout</a>
+      <a class="pill-btn signin-link" href="signin.html" data-auth="out">Sign in</a>
+      <a class="signed-in" href="members.html" data-auth="in" hidden title="Account and sign out"><span class="status-dot" aria-hidden="true"></span>Signed in</a>
+    </nav>
   </header>
   <main>
     <h1 class="hero-title">Hi</h1>

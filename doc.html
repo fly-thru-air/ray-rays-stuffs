@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doc</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+  <script>
+    SiteAuth.requireSignIn();
+  </script>
+</head>
+<body data-page="doc">
+  <header class="topbar">
+    <a class="logo" href="index.html" aria-label="Hi — back to home">Hi</a>
+    <nav class="nav" aria-label="Main">
+      <a class="pill-btn" href="doc.html" data-auth="in" hidden>Doc</a>
+      <a class="pill-btn" href="game2.html" data-auth="in" hidden>Game 2</a>
+      <a class="pill-btn" href="getaway-shootout.html">Getaway Shootout</a>
+      <a class="pill-btn signin-link" href="signin.html" data-auth="out">Sign in</a>
+      <a class="signed-in" href="members.html" data-auth="in" hidden title="Account and sign out"><span class="status-dot" aria-hidden="true"></span>Signed in</a>
+    </nav>
+  </header>
+  <main>
+    <section class="doc-shell" aria-labelledby="doc-title">
+      <div class="doc-head">
+        <div>
+          <p class="eyebrow">Encrypted</p>
+          <h1 id="doc-title">Document</h1>
+        </div>
+        <div class="doc-actions">
+          <button class="pill-btn btn-solid" id="save-btn" type="button">Save</button>
+          <button class="pill-btn" id="download-btn" type="button">Download .txt</button>
+          <button class="pill-btn" id="import-btn" type="button">Import .txt</button>
+          <input id="import-input" type="file" accept=".txt,text/plain" hidden>
+        </div>
+      </div>
+      <p class="doc-hint">Your text is encrypted with AES-GCM in the browser before being saved. Download an encrypted <code>.txt</code> backup to keep a copy.</p>
+      <textarea class="doc-editor" id="doc-editor" placeholder="Start writing…" spellcheck="true" aria-label="Document text"></textarea>
+      <div class="doc-footer">
+        <p class="doc-status" id="doc-status" role="status" aria-live="polite">Loading document…</p>
+        <span>Stored locally as ciphertext</span>
+      </div>
+    </section>
+  </main>
+  <script src="doc.js"></script>
+</body>
+</html>

@@ -3,36 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome</title>
+  <title>Account</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
   <script>
-    if (!sessionStorage.getItem("signedInUser")) {
-      window.location.replace("signin.html");
-    }
+    SiteAuth.requireSignIn();
   </script>
 </head>
-<body>
+<body data-page="members">
   <header class="topbar">
     <a class="logo" href="index.html" aria-label="Hi — back to home">Hi</a>
-    <button class="pill-btn" id="signout" type="button">Sign out</button>
+    <nav class="nav" aria-label="Main">
+      <a class="pill-btn" href="doc.html" data-auth="in" hidden>Doc</a>
+      <a class="pill-btn" href="game2.html" data-auth="in" hidden>Game 2</a>
+      <a class="pill-btn" href="getaway-shootout.html">Getaway Shootout</a>
+      <a class="pill-btn signin-link" href="signin.html" data-auth="out">Sign in</a>
+      <a class="signed-in" href="members.html" data-auth="in" hidden title="Account and sign out"><span class="status-dot" aria-hidden="true"></span>Signed in</a>
+    </nav>
   </header>
   <main>
     <section class="welcome">
       <p class="eyebrow">Signed in</p>
       <h1>Welcome, <span id="user">fly-thru-air</span></h1>
-      <p>You're in.</p>
+      <p>Your session stays active in this tab until you sign out or close it.</p>
+      <button class="pill-btn" id="signout" type="button" style="margin-top: 24px;">Sign out</button>
     </section>
   </main>
   <script>
     (function () {
-      var user = sessionStorage.getItem("signedInUser");
-      if (user) {
-        document.getElementById("user").textContent = user;
-      }
-
+      var user = SiteAuth.getUser();
+      if (user) document.getElementById("user").textContent = user;
       document.getElementById("signout").addEventListener("click", function () {
-        sessionStorage.removeItem("signedInUser");
-        window.location.href = "index.html";
+        SiteAuth.signOut();
       });
     })();
   </script>

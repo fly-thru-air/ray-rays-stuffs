@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game 2</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+  <script>
+    SiteAuth.requireSignIn();
+  </script>
+</head>
+<body data-page="game2" class="game-body">
+  <header class="topbar">
+    <a class="logo" href="index.html" aria-label="Hi — back to home">Hi</a>
+    <nav class="nav" aria-label="Main">
+      <a class="pill-btn" href="doc.html" data-auth="in" hidden>Doc</a>
+      <a class="pill-btn" href="game2.html" data-auth="in" hidden>Game 2</a>
+      <a class="pill-btn" href="getaway-shootout.html">Getaway Shootout</a>
+      <a class="pill-btn signin-link" href="signin.html" data-auth="out">Sign in</a>
+      <a class="signed-in" href="members.html" data-auth="in" hidden title="Account and sign out"><span class="status-dot" aria-hidden="true"></span>Signed in</a>
+    </nav>
+  </header>
+  <main class="game-main">
+    <div class="game-frame">
+      <canvas id="game-canvas" aria-label="Game 2: a two-player split-screen jumping race. Player 1 jumps with W or by tapping the left side. Player 2 jumps with the up arrow or by tapping the right side."></canvas>
+      <p class="game-help">P1: W / tap left &nbsp;·&nbsp; P2: ↑ / tap right &nbsp;·&nbsp; R: restart</p>
+      <button class="pill-btn game-over-btn" id="play-again" type="button" hidden>Play again</button>
+    </div>
+  </main>
+  <script src="game2.js"></script>
+</body>
+</html>
