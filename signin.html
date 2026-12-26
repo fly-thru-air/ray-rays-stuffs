@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html" aria-label="Hi — back to home">Hi</a>
+    <a class="pill-btn" href="index.html">Home</a>
+  </header>
+  <main>
+    <section class="auth-card" aria-labelledby="signin-title">
+      <h1 id="signin-title">Sign in</h1>
+      <p class="subtitle">Enter your username and password to continue.</p>
+      <form id="signin-form" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="error" id="error" role="alert" aria-live="polite" hidden></p>
+        <button class="submit-btn" type="submit">Sign in</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var form = document.getElementById("signin-form");
+      var usernameInput = document.getElementById("username");
+      var passwordInput = document.getElementById("password");
+      var errorEl = document.getElementById("error");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var username = usernameInput.value.trim();
+        var password = passwordInput.value;
+
+        if (username === "fly-thru-air" && password === "asdf") {
+          sessionStorage.setItem("signedInUser", username);
+          window.location.href = "members.html";
+          return;
+        }
+
+        errorEl.textContent = "Incorrect username or password.";
+        errorEl.hidden = false;
+        passwordInput.value = "";
+        passwordInput.focus();
+      });
+
+      [usernameInput, passwordInput].forEach(function (input) {
+        input.addEventListener("input", function () {
+          errorEl.hidden = true;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
